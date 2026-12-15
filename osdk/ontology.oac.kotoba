@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-swachh
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.swachhwasteops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-swachh")
+  (:iri-base "https://itonami.cloud/ns/swachh-waste-ops#")
+
+  (class :swachh-waste-ops/CollectionZone
+    (:extends [:kotoba/Resource])
+    (:implements [:swachh-waste-ops/DomainGovernedArtifact])
+    (:primary-key :swachh-waste-ops/zoneId)
+    (:required [:swachh-waste-ops/zoneId :swachh-waste-ops/zoneName :swachh-waste-ops/municipalityCode :swachh-waste-ops/populationEstimate :swachh-waste-ops/areaSqKm :swachh-waste-ops/isActive :swachh-waste-ops/lastUpdated :swachh-waste-ops/routeId :swachh-waste-ops/reportId])
+    (:invariant "Every WasteShipment with aiDrafted=true must have at least one linked GovernanceApproval with decision='approved' before dispatchDate is set")
+    (:meaning "Enforces that no AI-drafted intervention is executed without a corresponding GovernanceApproval record."))
+
+  (class :swachh-waste-ops/CollectionRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:swachh-waste-ops/DomainGovernedArtifact])
+    (:primary-key :swachh-waste-ops/routeId)
+    (:required [:swachh-waste-ops/routeId :swachh-waste-ops/routeName :swachh-waste-ops/priorityLevel :swachh-waste-ops/frequencyPerDay :swachh-waste-ops/estimatedDurationMin :swachh-waste-ops/vehicleCapacityTonnes :swachh-waste-ops/isActive :swachh-waste-ops/zoneId])
+    (:invariant "A WasteShipment transitions monotonically through phases; no phase may be skipped or reversed without an explicit GovernanceApproval overrid")
+    (:meaning "Defines the lifecycle phases of a waste intervention (drafted, pending-approval, approved, dispatched, completed)."))
+
+  (class :swachh-waste-ops/WasteShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:swachh-waste-ops/DomainGovernedArtifact])
+    (:primary-key :swachh-waste-ops/shipmentId)
+    (:required [:swachh-waste-ops/shipmentId :swachh-waste-ops/vendorName :swachh-waste-ops/wasteCategory :swachh-waste-ops/weightTonnes :swachh-waste-ops/dispatchDate :swachh-waste-ops/isApproved :swachh-waste-ops/aiDrafted :swachh-waste-ops/approvalId])
+    (:invariant "Every WasteShipment must be traceable to at least one CollectionRoute, which in turn belongs to a CollectionZone.")
+    (:meaning "Guarantees referential integrity between CollectionZone, CollectionRoute, and WasteShipment entities."))
+
+  (class :swachh-waste-ops/GovernanceApproval
+    (:extends [:kotoba/Resource])
+    (:implements [:swachh-waste-ops/DomainGovernedArtifact])
+    (:primary-key :swachh-waste-ops/approvalId)
+    (:required [:swachh-waste-ops/approvalId :swachh-waste-ops/approverRole :swachh-waste-ops/decision :swachh-waste-ops/rationale :swachh-waste-ops/approvalTimestamp :swachh-waste-ops/isOverridden])
+    (:invariant "A RecyclingVendor with isActive=false or expired contractExpiry must not receive any new WasteShipment dispatches.")
+    (:meaning "Encapsulates the business rules for waste sorting, recycling vendor selection, and route optimization."))
+
+  (class :swachh-waste-ops/RecyclingVendor
+    (:extends [:kotoba/Resource])
+    (:implements [:swachh-waste-ops/DomainGovernedArtifact])
+    (:primary-key :swachh-waste-ops/vendorId)
+    (:required [:swachh-waste-ops/vendorId :swachh-waste-ops/vendorName :swachh-waste-ops/processingCapacityTonnes :swachh-waste-ops/certificationLevel :swachh-waste-ops/contractExpiry :swachh-waste-ops/isActive :swachh-waste-ops/shipmentId])
+    (:invariant "Any ActionType invoked in simulation mode must produce a shadow record, never modifying the primary object store.")
+    (:meaning "Defines the simulation boundary ensuring that simulation runs do not mutate production ontology state."))
+
+  (class :swachh-waste-ops/WasteBacklogReport
+    (:extends [:kotoba/Resource])
+    (:implements [:swachh-waste-ops/DomainGovernedArtifact])
+    (:primary-key :swachh-waste-ops/reportId)
+    (:required [:swachh-waste-ops/reportId :swachh-waste-ops/zoneId :swachh-waste-ops/backlogTonnes :swachh-waste-ops/viciousCycleScore :swachh-waste-ops/generatedAt :swachh-waste-ops/isActionable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An analysis report derived from the junkan system-dynamics actor, describing waste backlog conditions and vicious-cycle indicators."))
+
+  (relation :swachh-waste-ops/zoneContainsRoute
+    (:from :swachh-waste-ops/CollectionZone)
+    (:to :swachh-waste-ops/CollectionRoute)
+    (:foreign-key :swachh-waste-ops/zoneId))
+
+  (relation :swachh-waste-ops/routeServesZone
+    (:from :swachh-waste-ops/CollectionRoute)
+    (:to :swachh-waste-ops/CollectionZone)
+    (:foreign-key :swachh-waste-ops/routeId))
+
+  (relation :swachh-waste-ops/shipmentToVendor
+    (:from :swachh-waste-ops/WasteShipment)
+    (:to :swachh-waste-ops/RecyclingVendor)
+    (:foreign-key :swachh-waste-ops/shipmentId))
+
+  (relation :swachh-waste-ops/approvalForShipment
+    (:from :swachh-waste-ops/GovernanceApproval)
+    (:to :swachh-waste-ops/WasteShipment)
+    (:foreign-key :swachh-waste-ops/approvalId))
+
+  (relation :swachh-waste-ops/reportCoversZone
+    (:from :swachh-waste-ops/WasteBacklogReport)
+    (:to :swachh-waste-ops/CollectionZone)
+    (:foreign-key :swachh-waste-ops/reportId))
+
+  (action :swachh-waste-ops/adjust-route-priority
+    (:target :swachh-waste-ops/CollectionRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Changes the priority level of a collection route based on backlog analysis or operational need. Requires governance approval if AI-drafted."))
+
+  (action :swachh-waste-ops/dispatch-waste-shipment
+    (:target :swachh-waste-ops/WasteShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a waste shipment record for transport to a recycling vendor. AI-drafted shipments require human approval before dispatch."))
+
+  (action :swachh-waste-ops/approve-governance-decision
+    (:target :swachh-waste-ops/GovernanceApproval)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a human approval or rejection decision on an AI-drafted intervention."))
+
+  (action :swachh-waste-ops/activate-collection-zone
+    (:target :swachh-waste-ops/CollectionZone)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates or deactivates a collection zone for waste collection operations."))
+
+  (action :swachh-waste-ops/flag-backlog-report
+    (:target :swachh-waste-ops/WasteBacklogReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a waste backlog report as actionable to trigger intervention workflow."))
+
+)
