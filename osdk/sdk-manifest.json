@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-swachh-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSwachh",
+  "ontologySha256": "7249c1b5ced4b71469eadfdff3681019bd178db2d46ac5c897ed00a8a206d33e",
+  "ontologyMetadataSha256": "a88d336427f3904b23a830650c86fc3e35a30b8298b76f256ad5ab9c7e47d146",
+  "sdkTreeSha256": "b585e23da460a0f499d2617801d4e514b4c354c8c6c367fc8d6799c306b128d6",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f635f26b0182759e00d15a0c901325a3bb7976cc9b65955b4be4daff10222f87"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "64b6610dbb794a57089e4d93071ae2f2a270f4471eb7f31d8c31abf669fe08d1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f2214522081a6e2aa7232875eb100a3e2a09093d99d21d02b4a423c537f85617"
+    },
+    {
+      "path": "sdk/ontology/actions/activateCollectionZone.ts",
+      "sha256": "2abcc69811a210f7e7abf6df0ec8a5628bd5551e7c243fd6e0885fcf5f9f1cfe"
+    },
+    {
+      "path": "sdk/ontology/actions/adjustRoutePriority.ts",
+      "sha256": "07bdf95a45485c220f3c38e183452efe6a5b5b426831cd8417c3ddb2c4117f06"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceDecision.ts",
+      "sha256": "023df439f1061a31416241091f1eefb1454e26032f0250b794cecec74cb171bf"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchWasteShipment.ts",
+      "sha256": "81a9394658b655c50911e580003adfc804e0b9c8664d2a53d34df9a3e5db7588"
+    },
+    {
+      "path": "sdk/ontology/actions/flagBacklogReport.ts",
+      "sha256": "dff5c22795e74ee7d78e221f0e4c48963572b43dadbcca01c80a950b80b6e11f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8294697d21060d2bc1e832151756e6ef5f5dc7f4acf7b3a4acf974e9105e6b56"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cf4bea6aa62352cc145210e6de0a5cae517a119d26612240c58b6a4c7d61a39f"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionRoute.ts",
+      "sha256": "6c313929a9356a2c71a7dbbaabf2e725734c7f14d347984f3e8083a65acbed3b"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionZone.ts",
+      "sha256": "1fb4196bf2027f9f82636288ddd9b6633cbaf8a7c66bd41a268eb9e8c8a0ee71"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceApproval.ts",
+      "sha256": "f3756320d06d1dad8b4c96e6dd350c5da68cb1a5703ce2f0d5dd9a1e5d5202c5"
+    },
+    {
+      "path": "sdk/ontology/objects/RecyclingVendor.ts",
+      "sha256": "c774b63cd38c5a2995d79be846ea6dd86e96bc5600fc5ec2f9b38072a75da30a"
+    },
+    {
+      "path": "sdk/ontology/objects/WasteBacklogReport.ts",
+      "sha256": "c8733b2da76cb514eee0f6c46a2d159f2f396105f329a5d12d0c59189cf4e881"
+    },
+    {
+      "path": "sdk/ontology/objects/WasteShipment.ts",
+      "sha256": "721242bf690057418ce94841cd8ba1ce69b730d6f783ab606abc85f399617314"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
