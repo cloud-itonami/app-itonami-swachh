@@ -11,22 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveGovernanceDecision {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalId: {
-      displayName: 'ApprovalId';
+    approvalCode: {
+      displayName: 'ApprovalCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    approvalTimestamp: {
-      displayName: 'ApprovalTimestamp';
+    approvedAt: {
+      displayName: 'ApprovedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    approverRole: {
-      displayName: 'ApproverRole';
+    approvedBy: {
+      displayName: 'ApprovedBy';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,8 +41,8 @@ export namespace approveGovernanceDecision {
       nullable: false;
       type: 'timestamp';
     };
-    decision: {
-      displayName: 'Decision';
+    decisionType: {
+      displayName: 'DecisionType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -46,6 +52,12 @@ export namespace approveGovernanceDecision {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,16 +71,22 @@ export namespace approveGovernanceDecision {
       nullable: false;
       type: 'string';
     };
-    isOverridden: {
-      displayName: 'IsOverridden';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    rationale: {
-      displayName: 'Rationale';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +104,34 @@ export namespace approveGovernanceDecision {
   };
 
   /**
-   * Records a human approval or rejection decision on an AI-drafted intervention.
+   * Record a human approval decision for an AI-drafted operational action.
    */
   export interface Params {
-    readonly approvalId: ActionParam.PrimitiveType<'string'>;
+    readonly approvalCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly approvalTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly approvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly approverRole: ActionParam.PrimitiveType<'string'>;
+    readonly approvedBy?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decision: ActionParam.PrimitiveType<'string'>;
+    readonly decisionType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOverridden?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly rationale: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace approveGovernanceDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a human approval or rejection decision on an AI-drafted intervention.
+     * Record a human approval decision for an AI-drafted operational action.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveGovernanceDecision.Params,
@@ -132,29 +156,32 @@ export namespace approveGovernanceDecision {
 }
 
 /**
- * Records a human approval or rejection decision on an AI-drafted intervention.
+ * Record a human approval decision for an AI-drafted operational action.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} approvalId
- * @param {ActionParam.PrimitiveType<"timestamp">} [approvalTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} approverRole
+ * @param {ActionParam.PrimitiveType<"string">} approvalCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [approvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [approvedBy]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} decision
+ * @param {ActionParam.PrimitiveType<"string">} decisionType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOverridden]
- * @param {ActionParam.PrimitiveType<"string">} rationale
+ * @param {ActionParam.PrimitiveType<"boolean">} isApproved
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveGovernanceDecision extends ActionDefinition<approveGovernanceDecision.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveGovernanceDecision';
-    description: 'Records a human approval or rejection decision on an AI-drafted intervention.';
+    description: 'Record a human approval decision for an AI-drafted operational action.';
     displayName: 'Approve Governance Decision';
     modifiedEntities: {
       GovernanceApproval: {

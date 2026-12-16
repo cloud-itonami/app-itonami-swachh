@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CollectionRoute } from './CollectionRoute.js';
 import type { RecyclingVendor } from './RecyclingVendor.js';
 import type { GovernanceApproval } from './GovernanceApproval.js';
 import type {
@@ -18,39 +19,35 @@ import type {
 
 export namespace WasteShipment {
   export type PropertyKeys =
-    | 'aiDrafted'
-    | 'approvalId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchDate'
+    | 'dispatchedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'shipmentId'
+    | 'isDispatched'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'shipmentCode'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vendorName'
     | 'wasteCategory'
-    | 'weightTonnes';
+    | 'weightKg';
 
   export interface Links {
-    readonly shipment: $SingleLinkAccessor<GovernanceApproval>;
-    readonly shipments: RecyclingVendor.ObjectSet;
+    readonly approvals: $SingleLinkAccessor<GovernanceApproval>;
+    readonly route: $SingleLinkAccessor<CollectionRoute>;
+    readonly vendor: RecyclingVendor.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AiDrafted'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aiDrafted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApprovalId'
-     */
-    readonly approvalId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +57,21 @@ export namespace WasteShipment {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchDate'
+     *   display name: 'DispatchedAt'
      */
-    readonly dispatchDate: $PropType['timestamp'] | undefined;
+    readonly dispatchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -84,15 +87,27 @@ export namespace WasteShipment {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'IsDispatched'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly isDispatched: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shipmentId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShipmentCode'
+     */
+    readonly shipmentCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,21 +123,15 @@ export namespace WasteShipment {
     /**
      *   property status: active
      *
-     *   display name: 'VendorName'
-     */
-    readonly vendorName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'WasteCategory'
      */
     readonly wasteCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'WeightTonnes'
+     *   display name: 'WeightKg'
      */
-    readonly weightTonnes: $PropType['double'] | undefined;
+    readonly weightKg: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,16 +153,16 @@ export interface WasteShipment extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WasteShipment';
-  primaryKeyApiName: 'shipmentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WasteShipment.ObjectSet;
     props: WasteShipment.Props;
     linksType: WasteShipment.Links;
     strictProps: WasteShipment.StrictProps;
-    requiredProps: 'shipmentId';
+    requiredProps: 'entityId';
     apiName: 'WasteShipment';
-    description: 'A shipment of sorted or unsorted waste from a collection point to a recycling vendor or processing facility.';
+    description: 'A dispatched shipment of sorted or raw waste to a recycling vendor.';
     displayName: 'Waste Shipment';
     icon: {
       type: 'blueprint';
@@ -162,31 +171,26 @@ export interface WasteShipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shipment: $ObjectMetadata.Link<GovernanceApproval, false>;
-      shipments: $ObjectMetadata.Link<RecyclingVendor, true>;
+      approvals: $ObjectMetadata.Link<GovernanceApproval, false>;
+      route: $ObjectMetadata.Link<CollectionRoute, false>;
+      vendor: $ObjectMetadata.Link<RecyclingVendor, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shipmentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AiDrafted'
+       *   display name: 'CanonicalTargetId'
        */
-      aiDrafted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApprovalId'
-       */
-      approvalId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +200,21 @@ export interface WasteShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchDate'
+       *   display name: 'DispatchedAt'
        */
-      dispatchDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,15 +230,27 @@ export interface WasteShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'IsDispatched'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDispatched: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'OntologyVerificationState'
        */
-      shipmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShipmentCode'
+       */
+      shipmentCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,25 +266,19 @@ export interface WasteShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VendorName'
-       */
-      vendorName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'WasteCategory'
        */
       wasteCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'WeightTonnes'
+       *   display name: 'WeightKg'
        */
-      weightTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      weightKg: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.WasteShipment';
     status: 'ACTIVE';
-    titleProperty: 'shipmentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +288,7 @@ export const WasteShipment = {
   type: 'object',
   apiName: 'WasteShipment',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shipmentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WasteShipment',

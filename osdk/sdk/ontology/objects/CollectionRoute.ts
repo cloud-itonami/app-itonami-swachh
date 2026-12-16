@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CollectionZone } from './CollectionZone.js';
+import type { WasteShipment } from './WasteShipment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,27 +18,35 @@ import type {
 
 export namespace CollectionRoute {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedDurationMin'
+    | 'entityId'
+    | 'estimatedDurationMinutes'
     | 'executionMode'
-    | 'frequencyPerDay'
     | 'governanceStatus'
     | 'isActive'
+    | 'lastAdjustedAt'
+    | 'ontologyVerificationState'
     | 'priorityLevel'
-    | 'routeId'
+    | 'repositoryAnchorId'
+    | 'routeCode'
     | 'routeName'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vehicleCapacityTonnes'
-    | 'zoneId';
+    | 'validationDigest';
 
   export interface Links {
+    readonly shipments: WasteShipment.ObjectSet;
     readonly zone: $SingleLinkAccessor<CollectionZone>;
-    readonly zones: CollectionZone.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,21 +62,21 @@ export namespace CollectionRoute {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationMin'
+     *   display name: 'EntityId'
      */
-    readonly estimatedDurationMin: $PropType['integer'] | undefined;
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstimatedDurationMinutes'
+     */
+    readonly estimatedDurationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FrequencyPerDay'
-     */
-    readonly frequencyPerDay: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +92,33 @@ export namespace CollectionRoute {
     /**
      *   property status: active
      *
+     *   display name: 'LastAdjustedAt'
+     */
+    readonly lastAdjustedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PriorityLevel'
      */
     readonly priorityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RouteCode'
+     */
+    readonly routeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,18 +137,6 @@ export namespace CollectionRoute {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VehicleCapacityTonnes'
-     */
-    readonly vehicleCapacityTonnes: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ZoneId'
-     */
-    readonly zoneId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -143,16 +158,16 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CollectionRoute';
-  primaryKeyApiName: 'routeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CollectionRoute.ObjectSet;
     props: CollectionRoute.Props;
     linksType: CollectionRoute.Links;
     strictProps: CollectionRoute.StrictProps;
-    requiredProps: 'routeId';
+    requiredProps: 'entityId';
     apiName: 'CollectionRoute';
-    description: 'A planned route for waste-collection vehicles within a zone, with priority and frequency scheduling.';
+    description: 'A planned route for waste collection vehicles within a zone.';
     displayName: 'Collection Route';
     icon: {
       type: 'blueprint';
@@ -161,19 +176,25 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      shipments: $ObjectMetadata.Link<WasteShipment, true>;
       zone: $ObjectMetadata.Link<CollectionZone, false>;
-      zones: $ObjectMetadata.Link<CollectionZone, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +210,21 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationMin'
+       *   display name: 'EntityId'
        */
-      estimatedDurationMin: $PropertyDef<'integer', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstimatedDurationMinutes'
+       */
+      estimatedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FrequencyPerDay'
-       */
-      frequencyPerDay: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +240,33 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastAdjustedAt'
+       */
+      lastAdjustedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PriorityLevel'
        */
       priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RouteCode'
+       */
+      routeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +285,10 @@ export interface CollectionRoute extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VehicleCapacityTonnes'
-       */
-      vehicleCapacityTonnes: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ZoneId'
-       */
-      zoneId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CollectionRoute';
     status: 'ACTIVE';
-    titleProperty: 'routeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -271,7 +298,7 @@ export const CollectionRoute = {
   type: 'object',
   apiName: 'CollectionRoute',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CollectionRoute',

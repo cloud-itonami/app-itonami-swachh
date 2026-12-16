@@ -17,42 +17,51 @@ import type {
 
 export namespace GovernanceApproval {
   export type PropertyKeys =
-    | 'approvalId'
-    | 'approvalTimestamp'
-    | 'approverRole'
+    | 'approvalCode'
+    | 'approvedAt'
+    | 'approvedBy'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decision'
+    | 'decisionType'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOverridden'
-    | 'rationale'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly approvals: WasteShipment.ObjectSet;
+    readonly governedShipment: WasteShipment.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalId'
+     *   display name: 'ApprovalCode'
      */
-    readonly approvalId: $PropType['string'];
+    readonly approvalCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalTimestamp'
+     *   display name: 'ApprovedAt'
      */
-    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
+    readonly approvedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApproverRole'
+     *   display name: 'ApprovedBy'
      */
-    readonly approverRole: $PropType['string'] | undefined;
+    readonly approvedBy: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +71,21 @@ export namespace GovernanceApproval {
     /**
      *   property status: active
      *
-     *   display name: 'Decision'
+     *   display name: 'DecisionType'
      */
-    readonly decision: $PropType['string'] | undefined;
+    readonly decisionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +101,21 @@ export namespace GovernanceApproval {
     /**
      *   property status: active
      *
-     *   display name: 'IsOverridden'
+     *   display name: 'IsApproved'
      */
-    readonly isOverridden: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface GovernanceApproval extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GovernanceApproval';
-  primaryKeyApiName: 'approvalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GovernanceApproval.ObjectSet;
     props: GovernanceApproval.Props;
     linksType: GovernanceApproval.Links;
     strictProps: GovernanceApproval.StrictProps;
-    requiredProps: 'approvalId';
+    requiredProps: 'entityId';
     apiName: 'GovernanceApproval';
-    description: 'A human approval record for an AI-drafted intervention such as a route change or shipment recommendation.';
+    description: 'A human-in-the-loop approval record for AI-drafted operational decisions.';
     displayName: 'Governance Approval';
     icon: {
       type: 'blueprint';
@@ -146,36 +167,42 @@ export interface GovernanceApproval extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      approvals: $ObjectMetadata.Link<WasteShipment, true>;
+      governedShipment: $ObjectMetadata.Link<WasteShipment, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'approvalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalId'
+       *   display name: 'ApprovalCode'
        */
-      approvalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      approvalCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalTimestamp'
+       *   display name: 'ApprovedAt'
        */
-      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApproverRole'
+       *   display name: 'ApprovedBy'
        */
-      approverRole: $PropertyDef<'string', 'nullable', 'single'>;
+      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +212,21 @@ export interface GovernanceApproval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Decision'
+       *   display name: 'DecisionType'
        */
-      decision: $PropertyDef<'string', 'nullable', 'single'>;
+      decisionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,21 @@ export interface GovernanceApproval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOverridden'
+       *   display name: 'IsApproved'
        */
-      isOverridden: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'OntologyVerificationState'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface GovernanceApproval extends $ObjectTypeDefinition {
     };
     rid: 'ri.GovernanceApproval';
     status: 'ACTIVE';
-    titleProperty: 'approvalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const GovernanceApproval = {
   type: 'object',
   apiName: 'GovernanceApproval',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'approvalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GovernanceApproval',

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace adjustRoutePriority {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,8 +29,14 @@ export namespace adjustRoutePriority {
       nullable: false;
       type: 'boolean';
     };
-    estimatedDurationMin: {
-      displayName: 'EstimatedDurationMin';
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    estimatedDurationMinutes: {
+      displayName: 'EstimatedDurationMinutes';
       multiplicity: false;
       nullable: true;
       type: 'integer';
@@ -34,12 +46,6 @@ export namespace adjustRoutePriority {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    frequencyPerDay: {
-      displayName: 'FrequencyPerDay';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,14 +59,32 @@ export namespace adjustRoutePriority {
       nullable: true;
       type: 'boolean';
     };
+    lastAdjustedAt: {
+      displayName: 'LastAdjustedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     priorityLevel: {
       displayName: 'PriorityLevel';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    routeId: {
-      displayName: 'RouteId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    routeCode: {
+      displayName: 'RouteCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,57 +107,49 @@ export namespace adjustRoutePriority {
       nullable: false;
       type: 'string';
     };
-    vehicleCapacityTonnes: {
-      displayName: 'VehicleCapacityTonnes';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    zoneId: {
-      displayName: 'ZoneId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Changes the priority level of a collection route based on backlog analysis or operational need. Requires governance approval if AI-drafted.
+   * Re-prioritize a collection route based on backlog or operational needs.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly estimatedDurationMin?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly estimatedDurationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly frequencyPerDay: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly lastAdjustedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly priorityLevel: ActionParam.PrimitiveType<'integer'>;
 
-    readonly routeId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly routeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly routeName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vehicleCapacityTonnes?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly zoneId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Changes the priority level of a collection route based on backlog analysis or operational need. Requires governance approval if AI-drafted.
+     * Re-prioritize a collection route based on backlog or operational needs.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: adjustRoutePriority.Params,
@@ -148,31 +164,33 @@ export namespace adjustRoutePriority {
 }
 
 /**
- * Changes the priority level of a collection route based on backlog analysis or operational need. Requires governance approval if AI-drafted.
+ * Re-prioritize a collection route based on backlog or operational needs.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} [estimatedDurationMin]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} [estimatedDurationMinutes]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} frequencyPerDay
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAdjustedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} priorityLevel
- * @param {ActionParam.PrimitiveType<"string">} routeId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} routeCode
  * @param {ActionParam.PrimitiveType<"string">} routeName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} [vehicleCapacityTonnes]
- * @param {ActionParam.PrimitiveType<"string">} [zoneId]
  */
 export interface adjustRoutePriority extends ActionDefinition<adjustRoutePriority.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'adjustRoutePriority';
-    description: 'Changes the priority level of a collection route based on backlog analysis or operational need. Requires governance approval if AI-drafted.';
+    description: 'Re-prioritize a collection route based on backlog or operational needs.';
     displayName: 'Adjust Route Priority';
     modifiedEntities: {
       CollectionRoute: {

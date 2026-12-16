@@ -17,37 +17,40 @@ import type {
 
 export namespace RecyclingVendor {
   export type PropertyKeys =
-    | 'certificationLevel'
-    | 'contractExpiry'
+    | 'canonicalTargetId'
+    | 'certifiedAt'
     | 'createdAt'
+    | 'currentLoadPercent'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'processingCapacityTonnes'
-    | 'shipmentId'
+    | 'isCertified'
+    | 'ontologyVerificationState'
+    | 'processingCapacityTonsPerDay'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vendorId'
+    | 'vendorCode'
     | 'vendorName';
 
   export interface Links {
-    readonly vendor: $SingleLinkAccessor<WasteShipment>;
+    readonly shipments: $SingleLinkAccessor<WasteShipment>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContractExpiry'
+     *   display name: 'CertifiedAt'
      */
-    readonly contractExpiry: $PropType['timestamp'] | undefined;
+    readonly certifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +60,21 @@ export namespace RecyclingVendor {
     /**
      *   property status: active
      *
+     *   display name: 'CurrentLoadPercent'
+     */
+    readonly currentLoadPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,21 +90,27 @@ export namespace RecyclingVendor {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsCertified'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isCertified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessingCapacityTonnes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly processingCapacityTonnes: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'ProcessingCapacityTonsPerDay'
      */
-    readonly shipmentId: $PropType['string'] | undefined;
+    readonly processingCapacityTonsPerDay: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,9 +126,9 @@ export namespace RecyclingVendor {
     /**
      *   property status: active
      *
-     *   display name: 'VendorId'
+     *   display name: 'VendorCode'
      */
-    readonly vendorId: $PropType['string'];
+    readonly vendorCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +156,16 @@ export interface RecyclingVendor extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RecyclingVendor';
-  primaryKeyApiName: 'vendorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RecyclingVendor.ObjectSet;
     props: RecyclingVendor.Props;
     linksType: RecyclingVendor.Links;
     strictProps: RecyclingVendor.StrictProps;
-    requiredProps: 'vendorId';
+    requiredProps: 'entityId';
     apiName: 'RecyclingVendor';
-    description: 'An external recycling or waste-processing vendor that receives shipments from municipal collection operations.';
+    description: 'An external vendor that processes received waste shipments.';
     displayName: 'Recycling Vendor';
     icon: {
       type: 'blueprint';
@@ -153,30 +174,30 @@ export interface RecyclingVendor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      vendor: $ObjectMetadata.Link<WasteShipment, false>;
+      shipments: $ObjectMetadata.Link<WasteShipment, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'vendorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContractExpiry'
+       *   display name: 'CertifiedAt'
        */
-      contractExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      certifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +207,21 @@ export interface RecyclingVendor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CurrentLoadPercent'
+       */
+      currentLoadPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +237,27 @@ export interface RecyclingVendor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsCertified'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessingCapacityTonnes'
+       *   display name: 'OntologyVerificationState'
        */
-      processingCapacityTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'ProcessingCapacityTonsPerDay'
        */
-      shipmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      processingCapacityTonsPerDay: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,9 +273,9 @@ export interface RecyclingVendor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VendorId'
+       *   display name: 'VendorCode'
        */
-      vendorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      vendorCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +285,7 @@ export interface RecyclingVendor extends $ObjectTypeDefinition {
     };
     rid: 'ri.RecyclingVendor';
     status: 'ACTIVE';
-    titleProperty: 'vendorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const RecyclingVendor = {
   type: 'object',
   apiName: 'RecyclingVendor',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'vendorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RecyclingVendor',

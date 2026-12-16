@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CollectionRoute,
   CollectionZone,
+  RepositoryAnchor,
   GovernanceApproval,
+  SekaiShushuDomain,
   RecyclingVendor,
   WasteBacklogReport,
   WasteShipment,

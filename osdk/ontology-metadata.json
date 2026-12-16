@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-collection-zone": {
       "apiName": "activate-collection-zone",
-      "description": "Activates or deactivates a collection zone for waste collection operations.",
+      "description": "Activate a collection zone for operational dispatch.",
       "displayName": "Activate Collection Zone",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "areaSqKm": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AreaSqKm",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -29,12 +29,30 @@
           "required": true,
           "typeClasses": []
         },
+        "dailyWasteVolumeKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DailyWasteVolumeKg",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -109,22 +127,22 @@
           "required": false,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "lastAssessedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastAssessedAt",
           "required": false,
           "typeClasses": []
         },
-        "municipalityCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MunicipalityCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "populationEstimate": {
@@ -136,21 +154,12 @@
           "required": true,
           "typeClasses": []
         },
-        "reportId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
-          "required": false,
-          "typeClasses": []
-        },
-        "routeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RouteId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -172,12 +181,12 @@
           "required": true,
           "typeClasses": []
         },
-        "zoneId": {
+        "zoneCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ZoneId",
+          "displayName": "ZoneCode",
           "required": true,
           "typeClasses": []
         },
@@ -196,7 +205,7 @@
     },
     "adjust-route-priority": {
       "apiName": "adjust-route-priority",
-      "description": "Changes the priority level of a collection route based on backlog analysis or operational need. Requires governance approval if AI-drafted.",
+      "description": "Re-prioritize a collection route based on backlog or operational needs.",
       "displayName": "Adjust Route Priority",
       "operations": [
         {
@@ -205,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -223,12 +241,21 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedDurationMin": {
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedDurationMinutes": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "EstimatedDurationMin",
+          "displayName": "EstimatedDurationMinutes",
           "required": false,
           "typeClasses": []
         },
@@ -258,15 +285,6 @@
               }
             }
           }
-        },
-        "frequencyPerDay": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FrequencyPerDay",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -312,6 +330,24 @@
           "required": false,
           "typeClasses": []
         },
+        "lastAdjustedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastAdjustedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "priorityLevel": {
           "dataType": {
             "type": "integer"
@@ -321,12 +357,21 @@
           "required": true,
           "typeClasses": []
         },
-        "routeId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RouteId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RouteCode",
           "required": true,
           "typeClasses": []
         },
@@ -356,24 +401,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "vehicleCapacityTonnes": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "VehicleCapacityTonnes",
-          "required": false,
-          "typeClasses": []
-        },
-        "zoneId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ZoneId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.adjust-route-priority",
@@ -381,7 +408,7 @@
     },
     "approve-governance-decision": {
       "apiName": "approve-governance-decision",
-      "description": "Records a human approval or rejection decision on an AI-drafted intervention.",
+      "description": "Record a human approval decision for an AI-drafted operational action.",
       "displayName": "Approve Governance Decision",
       "operations": [
         {
@@ -390,188 +417,39 @@
         }
       ],
       "parameters": {
-        "approvalId": {
+        "approvalCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApprovalId",
+          "displayName": "ApprovalCode",
           "required": true,
           "typeClasses": []
         },
-        "approvalTimestamp": {
+        "approvedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ApprovalTimestamp",
+          "displayName": "ApprovedAt",
           "required": false,
           "typeClasses": []
         },
-        "approverRole": {
+        "approvedBy": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApproverRole",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "decision": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Decision",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isOverridden": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsOverridden",
+          "displayName": "ApprovedBy",
           "required": false,
           "typeClasses": []
         },
-        "rationale": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Rationale",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.approve-governance-decision",
-      "status": "ACTIVE"
-    },
-    "dispatch-waste-shipment": {
-      "apiName": "dispatch-waste-shipment",
-      "description": "Creates or updates a waste shipment record for transport to a recycling vendor. AI-drafted shipments require human approval before dispatch.",
-      "displayName": "Dispatch Waste Shipment",
-      "operations": [
-        {
-          "objectTypeApiName": "WasteShipment",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "aiDrafted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "AiDrafted",
-          "required": false,
-          "typeClasses": []
-        },
-        "approvalId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ApprovalId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -584,13 +462,13 @@
           "required": true,
           "typeClasses": []
         },
-        "dispatchDate": {
+        "decisionType": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DispatchDate",
-          "required": false,
+          "displayName": "DecisionType",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -599,6 +477,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -670,16 +557,25 @@
           },
           "description": "",
           "displayName": "IsApproved",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "shipmentId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShipmentId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -699,56 +595,29 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "vendorName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VendorName",
-          "required": true,
-          "typeClasses": []
-        },
-        "wasteCategory": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WasteCategory",
-          "required": true,
-          "typeClasses": []
-        },
-        "weightTonnes": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "WeightTonnes",
-          "required": true,
-          "typeClasses": []
         }
       },
-      "rid": "ri.action.dispatch-waste-shipment",
+      "rid": "ri.action.approve-governance-decision",
       "status": "ACTIVE"
     },
-    "flag-backlog-report": {
-      "apiName": "flag-backlog-report",
-      "description": "Marks a waste backlog report as actionable to trigger intervention workflow.",
-      "displayName": "Flag Backlog Report",
+    "dispatch-waste-shipment": {
+      "apiName": "dispatch-waste-shipment",
+      "description": "Dispatch a waste shipment to a recycling vendor after governance approval.",
+      "displayName": "Dispatch Waste Shipment",
       "operations": [
         {
-          "objectTypeApiName": "WasteBacklogReport",
+          "objectTypeApiName": "WasteShipment",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "backlogTonnes": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BacklogTonnes",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -760,12 +629,30 @@
           "required": true,
           "typeClasses": []
         },
+        "dispatchedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DispatchedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -795,6 +682,218 @@
               }
             }
           }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDispatched": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDispatched",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "shipmentCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShipmentCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "wasteCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WasteCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "weightKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WeightKg",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.dispatch-waste-shipment",
+      "status": "ACTIVE"
+    },
+    "flag-backlog-report": {
+      "apiName": "flag-backlog-report",
+      "description": "Flag a waste backlog report for escalation and immediate intervention.",
+      "displayName": "Flag Backlog Report",
+      "operations": [
+        {
+          "objectTypeApiName": "WasteBacklogReport",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "backlogVolumeKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BacklogVolumeKg",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "daysAccumulated": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DaysAccumulated",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "flaggedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FlaggedAt",
+          "required": false,
+          "typeClasses": []
         },
         "generatedAt": {
           "dataType": {
@@ -840,22 +939,40 @@
             }
           }
         },
-        "isActionable": {
+        "isFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActionable",
+          "displayName": "IsFlagged",
           "required": false,
           "typeClasses": []
         },
-        "reportId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportCode",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -875,24 +992,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "viciousCycleScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ViciousCycleScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "zoneId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ZoneId",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.flag-backlog-report",
@@ -901,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-swachh under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CollectionRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1023,17 +1114,17 @@
           "apiName": "zone",
           "cardinality": "ONE",
           "displayName": "zone",
-          "foreignKeyPropertyApiName": "zoneId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CollectionZone.zone-contains-route.CollectionRoute",
           "objectTypeApiName": "CollectionZone",
           "status": "ACTIVE"
         },
         {
-          "apiName": "zones",
+          "apiName": "shipments",
           "cardinality": "MANY",
-          "displayName": "zones",
-          "linkTypeRid": "ri.CollectionRoute.route-serves-zone.CollectionZone",
-          "objectTypeApiName": "CollectionZone",
+          "displayName": "shipments",
+          "linkTypeRid": "ri.CollectionRoute.route-feeds-shipment.WasteShipment",
+          "objectTypeApiName": "WasteShipment",
           "status": "ACTIVE"
         }
       ],
@@ -1041,7 +1132,7 @@
         "aliases": [],
         "apiName": "CollectionRoute",
         "datasources": [],
-        "description": "A planned route for waste-collection vehicles within a zone, with priority and frequency scheduling.",
+        "description": "A planned route for waste collection vehicles within a zone.",
         "displayName": "Collection Route",
         "icon": {
           "color": "#2D72D2",
@@ -1049,8 +1140,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "routeId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CollectionRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1075,12 +1178,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedDurationMin": {
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CollectionRoute.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedDurationMinutes": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "EstimatedDurationMin",
-            "rid": "ri.CollectionRoute.estimatedDurationMin",
+            "displayName": "EstimatedDurationMinutes",
+            "rid": "ri.CollectionRoute.estimatedDurationMinutes",
             "status": {
               "type": "active"
             },
@@ -1093,18 +1208,6 @@
             },
             "displayName": "ExecutionMode",
             "rid": "ri.CollectionRoute.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "frequencyPerDay": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FrequencyPerDay",
-            "rid": "ri.CollectionRoute.frequencyPerDay",
             "status": {
               "type": "active"
             },
@@ -1135,6 +1238,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastAdjustedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastAdjustedAt",
+            "rid": "ri.CollectionRoute.lastAdjustedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CollectionRoute.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "priorityLevel": {
             "dataType": {
               "type": "integer"
@@ -1147,12 +1274,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.CollectionRoute.routeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CollectionRoute.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RouteCode",
+            "rid": "ri.CollectionRoute.routeCode",
             "status": {
               "type": "active"
             },
@@ -1194,42 +1333,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "vehicleCapacityTonnes": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "VehicleCapacityTonnes",
-            "rid": "ri.CollectionRoute.vehicleCapacityTonnes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "zoneId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ZoneId",
-            "rid": "ri.CollectionRoute.zoneId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CollectionRoute",
         "status": "ACTIVE",
-        "titleProperty": "routeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CollectionZone": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1246,21 +1361,29 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "route",
-          "cardinality": "ONE",
-          "displayName": "route",
-          "foreignKeyPropertyApiName": "routeId",
-          "linkTypeRid": "ri.CollectionRoute.route-serves-zone.CollectionZone",
-          "objectTypeApiName": "CollectionRoute",
+          "apiName": "backlogReports",
+          "cardinality": "MANY",
+          "displayName": "backlogReports",
+          "linkTypeRid": "ri.CollectionZone.zone-has-backlog-report.WasteBacklogReport",
+          "objectTypeApiName": "WasteBacklogReport",
           "status": "ACTIVE"
         },
         {
-          "apiName": "zone",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "zone",
-          "foreignKeyPropertyApiName": "reportId",
-          "linkTypeRid": "ri.WasteBacklogReport.report-covers-zone.CollectionZone",
-          "objectTypeApiName": "WasteBacklogReport",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.swachh-waste-ops-to-repository-anchor.CollectionZone",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.swachh-waste-ops-to-canonical-parent.CollectionZone",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1268,7 +1391,7 @@
         "aliases": [],
         "apiName": "CollectionZone",
         "datasources": [],
-        "description": "A geographic ward or zone within an urban municipality assigned for waste collection operations.",
+        "description": "A geographic ward or zone assigned for municipal waste collection.",
         "displayName": "Collection Zone",
         "icon": {
           "color": "#2D72D2",
@@ -1276,14 +1399,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "zoneId",
+        "primaryKey": "entityId",
         "properties": {
-          "areaSqKm": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AreaSqKm",
-            "rid": "ri.CollectionZone.areaSqKm",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CollectionZone.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1302,12 +1425,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "dailyWasteVolumeKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DailyWasteVolumeKg",
+            "rid": "ri.CollectionZone.dailyWasteVolumeKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CollectionZone.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CollectionZone.entityId",
             "status": {
               "type": "active"
             },
@@ -1350,24 +1497,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastAssessedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CollectionZone.lastUpdated",
+            "displayName": "LastAssessedAt",
+            "rid": "ri.CollectionZone.lastAssessedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "municipalityCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MunicipalityCode",
-            "rid": "ri.CollectionZone.municipalityCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CollectionZone.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1386,24 +1533,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.CollectionZone.reportId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "routeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RouteId",
-            "rid": "ri.CollectionZone.routeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CollectionZone.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1434,12 +1569,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "zoneId": {
+          "zoneCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ZoneId",
-            "rid": "ri.CollectionZone.zoneId",
+            "displayName": "ZoneCode",
+            "rid": "ri.CollectionZone.zoneCode",
             "status": {
               "type": "active"
             },
@@ -1461,14 +1596,14 @@
         },
         "rid": "ri.CollectionZone",
         "status": "ACTIVE",
-        "titleProperty": "zoneId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GovernanceApproval": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1477,10 +1612,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "approvals",
+          "apiName": "governedShipment",
           "cardinality": "MANY",
-          "displayName": "approvals",
-          "linkTypeRid": "ri.GovernanceApproval.approval-for-shipment.WasteShipment",
+          "displayName": "governedShipment",
+          "linkTypeRid": "ri.GovernanceApproval.approval-governs-action.WasteShipment",
           "objectTypeApiName": "WasteShipment",
           "status": "ACTIVE"
         }
@@ -1489,7 +1624,7 @@
         "aliases": [],
         "apiName": "GovernanceApproval",
         "datasources": [],
-        "description": "A human approval record for an AI-drafted intervention such as a route change or shipment recommendation.",
+        "description": "A human-in-the-loop approval record for AI-drafted operational decisions.",
         "displayName": "Governance Approval",
         "icon": {
           "color": "#2D72D2",
@@ -1497,38 +1632,50 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "approvalId",
+        "primaryKey": "entityId",
         "properties": {
-          "approvalId": {
+          "approvalCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApprovalId",
-            "rid": "ri.GovernanceApproval.approvalId",
+            "displayName": "ApprovalCode",
+            "rid": "ri.GovernanceApproval.approvalCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "approvalTimestamp": {
+          "approvedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ApprovalTimestamp",
-            "rid": "ri.GovernanceApproval.approvalTimestamp",
+            "displayName": "ApprovedAt",
+            "rid": "ri.GovernanceApproval.approvedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "approverRole": {
+          "approvedBy": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApproverRole",
-            "rid": "ri.GovernanceApproval.approverRole",
+            "displayName": "ApprovedBy",
+            "rid": "ri.GovernanceApproval.approvedBy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernanceApproval.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1547,12 +1694,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decision": {
+          "decisionType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Decision",
-            "rid": "ri.GovernanceApproval.decision",
+            "displayName": "DecisionType",
+            "rid": "ri.GovernanceApproval.decisionType",
             "status": {
               "type": "active"
             },
@@ -1565,6 +1712,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GovernanceApproval.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GovernanceApproval.entityId",
             "status": {
               "type": "active"
             },
@@ -1595,24 +1754,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOverridden": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOverridden",
-            "rid": "ri.GovernanceApproval.isOverridden",
+            "displayName": "IsApproved",
+            "rid": "ri.GovernanceApproval.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rationale": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Rationale",
-            "rid": "ri.GovernanceApproval.rationale",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernanceApproval.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernanceApproval.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1646,14 +1817,14 @@
         },
         "rid": "ri.GovernanceApproval",
         "status": "ACTIVE",
-        "titleProperty": "approvalId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "RecyclingVendor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1662,11 +1833,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "vendor",
+          "apiName": "shipments",
           "cardinality": "ONE",
-          "displayName": "vendor",
-          "foreignKeyPropertyApiName": "shipmentId",
-          "linkTypeRid": "ri.WasteShipment.shipment-to-vendor.RecyclingVendor",
+          "displayName": "shipments",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WasteShipment.shipment-delivered-to-vendor.RecyclingVendor",
           "objectTypeApiName": "WasteShipment",
           "status": "ACTIVE"
         }
@@ -1675,7 +1846,7 @@
         "aliases": [],
         "apiName": "RecyclingVendor",
         "datasources": [],
-        "description": "An external recycling or waste-processing vendor that receives shipments from municipal collection operations.",
+        "description": "An external vendor that processes received waste shipments.",
         "displayName": "Recycling Vendor",
         "icon": {
           "color": "#2D72D2",
@@ -1683,26 +1854,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "vendorId",
+        "primaryKey": "entityId",
         "properties": {
-          "certificationLevel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CertificationLevel",
-            "rid": "ri.RecyclingVendor.certificationLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RecyclingVendor.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contractExpiry": {
+          "certifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ContractExpiry",
-            "rid": "ri.RecyclingVendor.contractExpiry",
+            "displayName": "CertifiedAt",
+            "rid": "ri.RecyclingVendor.certifiedAt",
             "status": {
               "type": "active"
             },
@@ -1721,12 +1892,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "currentLoadPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CurrentLoadPercent",
+            "rid": "ri.RecyclingVendor.currentLoadPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.RecyclingVendor.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.RecyclingVendor.entityId",
             "status": {
               "type": "active"
             },
@@ -1757,36 +1952,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isCertified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.RecyclingVendor.isActive",
+            "displayName": "IsCertified",
+            "rid": "ri.RecyclingVendor.isCertified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "processingCapacityTonnes": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ProcessingCapacityTonnes",
-            "rid": "ri.RecyclingVendor.processingCapacityTonnes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shipmentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShipmentId",
-            "rid": "ri.RecyclingVendor.shipmentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RecyclingVendor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "processingCapacityTonsPerDay": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ProcessingCapacityTonsPerDay",
+            "rid": "ri.RecyclingVendor.processingCapacityTonsPerDay",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RecyclingVendor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1817,12 +2024,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vendorId": {
+          "vendorCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VendorId",
-            "rid": "ri.RecyclingVendor.vendorId",
+            "displayName": "VendorCode",
+            "rid": "ri.RecyclingVendor.vendorCode",
             "status": {
               "type": "active"
             },
@@ -1844,14 +2051,14 @@
         },
         "rid": "ri.RecyclingVendor",
         "status": "ACTIVE",
-        "titleProperty": "vendorId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WasteBacklogReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1860,10 +2067,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "reports",
-          "cardinality": "MANY",
-          "displayName": "reports",
-          "linkTypeRid": "ri.WasteBacklogReport.report-covers-zone.CollectionZone",
+          "apiName": "zone",
+          "cardinality": "ONE",
+          "displayName": "zone",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CollectionZone.zone-has-backlog-report.WasteBacklogReport",
           "objectTypeApiName": "CollectionZone",
           "status": "ACTIVE"
         }
@@ -1872,7 +2080,7 @@
         "aliases": [],
         "apiName": "WasteBacklogReport",
         "datasources": [],
-        "description": "An analysis report derived from the junkan system-dynamics actor, describing waste backlog conditions and vicious-cycle indicators.",
+        "description": "A report documenting accumulated uncollected waste in a zone.",
         "displayName": "Waste Backlog Report",
         "icon": {
           "color": "#2D72D2",
@@ -1880,14 +2088,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reportId",
+        "primaryKey": "entityId",
         "properties": {
-          "backlogTonnes": {
+          "backlogVolumeKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "BacklogTonnes",
-            "rid": "ri.WasteBacklogReport.backlogTonnes",
+            "displayName": "BacklogVolumeKg",
+            "rid": "ri.WasteBacklogReport.backlogVolumeKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasteBacklogReport.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1906,6 +2126,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "daysAccumulated": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DaysAccumulated",
+            "rid": "ri.WasteBacklogReport.daysAccumulated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1918,12 +2150,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WasteBacklogReport.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.WasteBacklogReport.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flaggedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FlaggedAt",
+            "rid": "ri.WasteBacklogReport.flaggedAt",
             "status": {
               "type": "active"
             },
@@ -1954,24 +2210,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActionable": {
+          "isFlagged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActionable",
-            "rid": "ri.WasteBacklogReport.isActionable",
+            "displayName": "IsFlagged",
+            "rid": "ri.WasteBacklogReport.isFlagged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.WasteBacklogReport.reportId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasteBacklogReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReportCode",
+            "rid": "ri.WasteBacklogReport.reportCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasteBacklogReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2001,42 +2281,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "viciousCycleScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ViciousCycleScore",
-            "rid": "ri.WasteBacklogReport.viciousCycleScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "zoneId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ZoneId",
-            "rid": "ri.WasteBacklogReport.zoneId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WasteBacklogReport",
         "status": "ACTIVE",
-        "titleProperty": "reportId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WasteShipment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2045,19 +2301,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "shipments",
+          "apiName": "route",
+          "cardinality": "ONE",
+          "displayName": "route",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CollectionRoute.route-feeds-shipment.WasteShipment",
+          "objectTypeApiName": "CollectionRoute",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "vendor",
           "cardinality": "MANY",
-          "displayName": "shipments",
-          "linkTypeRid": "ri.WasteShipment.shipment-to-vendor.RecyclingVendor",
+          "displayName": "vendor",
+          "linkTypeRid": "ri.WasteShipment.shipment-delivered-to-vendor.RecyclingVendor",
           "objectTypeApiName": "RecyclingVendor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "shipment",
+          "apiName": "approvals",
           "cardinality": "ONE",
-          "displayName": "shipment",
-          "foreignKeyPropertyApiName": "approvalId",
-          "linkTypeRid": "ri.GovernanceApproval.approval-for-shipment.WasteShipment",
+          "displayName": "approvals",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GovernanceApproval.approval-governs-action.WasteShipment",
           "objectTypeApiName": "GovernanceApproval",
           "status": "ACTIVE"
         }
@@ -2066,7 +2331,7 @@
         "aliases": [],
         "apiName": "WasteShipment",
         "datasources": [],
-        "description": "A shipment of sorted or unsorted waste from a collection point to a recycling vendor or processing facility.",
+        "description": "A dispatched shipment of sorted or raw waste to a recycling vendor.",
         "displayName": "Waste Shipment",
         "icon": {
           "color": "#2D72D2",
@@ -2074,26 +2339,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "shipmentId",
+        "primaryKey": "entityId",
         "properties": {
-          "aiDrafted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "AiDrafted",
-            "rid": "ri.WasteShipment.aiDrafted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "approvalId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApprovalId",
-            "rid": "ri.WasteShipment.approvalId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasteShipment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2112,12 +2365,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dispatchDate": {
+          "dispatchedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DispatchDate",
-            "rid": "ri.WasteShipment.dispatchDate",
+            "displayName": "DispatchedAt",
+            "rid": "ri.WasteShipment.dispatchedAt",
             "status": {
               "type": "active"
             },
@@ -2130,6 +2383,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.WasteShipment.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WasteShipment.entityId",
             "status": {
               "type": "active"
             },
@@ -2160,24 +2425,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "isDispatched": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.WasteShipment.isApproved",
+            "displayName": "IsDispatched",
+            "rid": "ri.WasteShipment.isDispatched",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shipmentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShipmentId",
-            "rid": "ri.WasteShipment.shipmentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasteShipment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasteShipment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shipmentCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShipmentCode",
+            "rid": "ri.WasteShipment.shipmentCode",
             "status": {
               "type": "active"
             },
@@ -2208,18 +2497,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vendorName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VendorName",
-            "rid": "ri.WasteShipment.vendorName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "wasteCategory": {
             "dataType": {
               "type": "string"
@@ -2232,12 +2509,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "weightTonnes": {
+          "weightKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "WeightTonnes",
-            "rid": "ri.WasteShipment.weightTonnes",
+            "displayName": "WeightKg",
+            "rid": "ri.WasteShipment.weightKg",
             "status": {
               "type": "active"
             },
@@ -2247,57 +2524,179 @@
         },
         "rid": "ri.WasteShipment",
         "status": "ACTIVE",
-        "titleProperty": "shipmentId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "swachhWasteOpsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "swachhWasteOpsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.swachh-waste-ops-to-repository-anchor.CollectionZone",
+          "objectTypeApiName": "CollectionZone",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "swachhWasteOpsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "swachhWasteOpsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.swachh-waste-ops-to-canonical-parent.CollectionZone",
+          "objectTypeApiName": "CollectionZone",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSwachh",
-    "description": "Governed ontology for urban waste-collection dispatch, sorting, recycling-vendor shipment, and route-priority management across Indian municipalities, with AI-drafted interventions requiring human app",
+    "description": "Governed ontology for urban waste collection, sorting, recycling and dispatch operations with human-in-the-loop approval gates.",
     "displayName": "Swachh Waste Operations Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-swachh-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
