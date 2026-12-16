@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateCollectionZone {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    areaSqKm: {
-      displayName: 'AreaSqKm';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,11 +23,23 @@ export namespace activateCollectionZone {
       nullable: false;
       type: 'timestamp';
     };
+    dailyWasteVolumeKg: {
+      displayName: 'DailyWasteVolumeKg';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,16 +59,16 @@ export namespace activateCollectionZone {
       nullable: true;
       type: 'boolean';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    lastAssessedAt: {
+      displayName: 'LastAssessedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    municipalityCode: {
-      displayName: 'MunicipalityCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     populationEstimate: {
@@ -65,14 +77,8 @@ export namespace activateCollectionZone {
       nullable: false;
       type: 'integer';
     };
-    reportId: {
-      displayName: 'ReportId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    routeId: {
-      displayName: 'RouteId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -89,8 +95,8 @@ export namespace activateCollectionZone {
       nullable: false;
       type: 'string';
     };
-    zoneId: {
-      displayName: 'ZoneId';
+    zoneCode: {
+      displayName: 'ZoneCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -104,14 +110,18 @@ export namespace activateCollectionZone {
   };
 
   /**
-   * Activates or deactivates a collection zone for waste collection operations.
+   * Activate a collection zone for operational dispatch.
    */
   export interface Params {
-    readonly areaSqKm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly dailyWasteVolumeKg?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -119,21 +129,19 @@ export namespace activateCollectionZone {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastAssessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly municipalityCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly populationEstimate: ActionParam.PrimitiveType<'integer'>;
 
-    readonly reportId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly routeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly zoneId: ActionParam.PrimitiveType<'string'>;
+    readonly zoneCode: ActionParam.PrimitiveType<'string'>;
 
     readonly zoneName: ActionParam.PrimitiveType<'string'>;
   }
@@ -141,7 +149,7 @@ export namespace activateCollectionZone {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates or deactivates a collection zone for waste collection operations.
+     * Activate a collection zone for operational dispatch.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateCollectionZone.Params,
@@ -156,32 +164,33 @@ export namespace activateCollectionZone {
 }
 
 /**
- * Activates or deactivates a collection zone for waste collection operations.
+ * Activate a collection zone for operational dispatch.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [areaSqKm]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} [dailyWasteVolumeKg]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} municipalityCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAssessedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} populationEstimate
- * @param {ActionParam.PrimitiveType<"string">} [reportId]
- * @param {ActionParam.PrimitiveType<"string">} [routeId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} zoneId
+ * @param {ActionParam.PrimitiveType<"string">} zoneCode
  * @param {ActionParam.PrimitiveType<"string">} zoneName
  */
 export interface activateCollectionZone extends ActionDefinition<activateCollectionZone.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateCollectionZone';
-    description: 'Activates or deactivates a collection zone for waste collection operations.';
+    description: 'Activate a collection zone for operational dispatch.';
     displayName: 'Activate Collection Zone';
     modifiedEntities: {
       CollectionZone: {

@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CollectionRoute } from './CollectionRoute.js';
 import type { WasteBacklogReport } from './WasteBacklogReport.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,35 +20,37 @@ import type {
 
 export namespace CollectionZone {
   export type PropertyKeys =
-    | 'areaSqKm'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dailyWasteVolumeKg'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastUpdated'
-    | 'municipalityCode'
+    | 'lastAssessedAt'
+    | 'ontologyVerificationState'
     | 'populationEstimate'
-    | 'reportId'
-    | 'routeId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'zoneId'
+    | 'zoneCode'
     | 'zoneName';
 
   export interface Links {
-    readonly route: $SingleLinkAccessor<CollectionRoute>;
+    readonly backlogReports: WasteBacklogReport.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly routes: CollectionRoute.ObjectSet;
-    readonly zone: $SingleLinkAccessor<WasteBacklogReport>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaSqKm'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaSqKm: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +60,21 @@ export namespace CollectionZone {
     /**
      *   property status: active
      *
+     *   display name: 'DailyWasteVolumeKg'
+     */
+    readonly dailyWasteVolumeKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,15 +96,15 @@ export namespace CollectionZone {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastAssessedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastAssessedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MunicipalityCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly municipalityCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,15 +114,9 @@ export namespace CollectionZone {
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RouteId'
-     */
-    readonly routeId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -122,9 +132,9 @@ export namespace CollectionZone {
     /**
      *   property status: active
      *
-     *   display name: 'ZoneId'
+     *   display name: 'ZoneCode'
      */
-    readonly zoneId: $PropType['string'];
+    readonly zoneCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,16 +162,16 @@ export interface CollectionZone extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CollectionZone';
-  primaryKeyApiName: 'zoneId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CollectionZone.ObjectSet;
     props: CollectionZone.Props;
     linksType: CollectionZone.Links;
     strictProps: CollectionZone.StrictProps;
-    requiredProps: 'zoneId';
+    requiredProps: 'entityId';
     apiName: 'CollectionZone';
-    description: 'A geographic ward or zone within an urban municipality assigned for waste collection operations.';
+    description: 'A geographic ward or zone assigned for municipal waste collection.';
     displayName: 'Collection Zone';
     icon: {
       type: 'blueprint';
@@ -170,26 +180,27 @@ export interface CollectionZone extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      route: $ObjectMetadata.Link<CollectionRoute, false>;
+      backlogReports: $ObjectMetadata.Link<WasteBacklogReport, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       routes: $ObjectMetadata.Link<CollectionRoute, true>;
-      zone: $ObjectMetadata.Link<WasteBacklogReport, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'zoneId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaSqKm'
+       *   display name: 'CanonicalTargetId'
        */
-      areaSqKm: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +210,21 @@ export interface CollectionZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DailyWasteVolumeKg'
+       */
+      dailyWasteVolumeKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,15 +246,15 @@ export interface CollectionZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastAssessedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastAssessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MunicipalityCode'
+       *   display name: 'OntologyVerificationState'
        */
-      municipalityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,15 +264,9 @@ export interface CollectionZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RouteId'
-       */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,9 +282,9 @@ export interface CollectionZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ZoneId'
+       *   display name: 'ZoneCode'
        */
-      zoneId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      zoneCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -277,7 +294,7 @@ export interface CollectionZone extends $ObjectTypeDefinition {
     };
     rid: 'ri.CollectionZone';
     status: 'ACTIVE';
-    titleProperty: 'zoneId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -287,7 +304,7 @@ export const CollectionZone = {
   type: 'object',
   apiName: 'CollectionZone',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'zoneId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CollectionZone',

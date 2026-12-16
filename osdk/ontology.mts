@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-swachh under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,24 +128,25 @@ export const objCollectionZone = defineObject({
   apiName: "CollectionZone",
   displayName: "Collection Zone",
   pluralDisplayName: "Collection Zones",
-  description: "A geographic ward or zone within an urban municipality assigned for waste collection operations.",
-  primaryKeyPropertyApiName: "zoneId",
-  titlePropertyApiName: "zoneId",
+  description: "A geographic ward or zone assigned for municipal waste collection.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    zoneId: str(),
+    entityId: str(),
+    zoneCode: str(),
     zoneName: str(),
-    municipalityCode: str(),
     populationEstimate: int(),
-    areaSqKm: dbl(),
+    dailyWasteVolumeKg: dbl(),
     isActive: bool(),
-    lastUpdated: ts(),
-    routeId: str(),
-    reportId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastAssessedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -111,23 +156,25 @@ export const objCollectionRoute = defineObject({
   apiName: "CollectionRoute",
   displayName: "Collection Route",
   pluralDisplayName: "Collection Routes",
-  description: "A planned route for waste-collection vehicles within a zone, with priority and frequency scheduling.",
-  primaryKeyPropertyApiName: "routeId",
-  titlePropertyApiName: "routeId",
+  description: "A planned route for waste collection vehicles within a zone.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    routeId: str(),
+    entityId: str(),
+    routeCode: str(),
     routeName: str(),
     priorityLevel: int(),
-    frequencyPerDay: int(),
-    estimatedDurationMin: int(),
-    vehicleCapacityTonnes: dbl(),
+    estimatedDurationMinutes: int(),
     isActive: bool(),
-    zoneId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastAdjustedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -137,47 +184,24 @@ export const objWasteShipment = defineObject({
   apiName: "WasteShipment",
   displayName: "Waste Shipment",
   pluralDisplayName: "Waste Shipments",
-  description: "A shipment of sorted or unsorted waste from a collection point to a recycling vendor or processing facility.",
-  primaryKeyPropertyApiName: "shipmentId",
-  titlePropertyApiName: "shipmentId",
+  description: "A dispatched shipment of sorted or raw waste to a recycling vendor.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    shipmentId: str(),
-    vendorName: str(),
+    entityId: str(),
+    shipmentCode: str(),
     wasteCategory: str(),
-    weightTonnes: dbl(),
-    dispatchDate: ts(),
-    isApproved: bool(),
-    aiDrafted: bool(),
-    approvalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGovernanceApproval = defineObject({
-  apiName: "GovernanceApproval",
-  displayName: "Governance Approval",
-  pluralDisplayName: "Governance Approvals",
-  description: "A human approval record for an AI-drafted intervention such as a route change or shipment recommendation.",
-  primaryKeyPropertyApiName: "approvalId",
-  titlePropertyApiName: "approvalId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    approvalId: str(),
-    approverRole: str(),
-    decision: str(),
-    rationale: str(),
-    approvalTimestamp: ts(),
-    isOverridden: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    weightKg: dbl(),
+    isDispatched: bool(),
+    dispatchedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -187,22 +211,25 @@ export const objRecyclingVendor = defineObject({
   apiName: "RecyclingVendor",
   displayName: "Recycling Vendor",
   pluralDisplayName: "Recycling Vendors",
-  description: "An external recycling or waste-processing vendor that receives shipments from municipal collection operations.",
-  primaryKeyPropertyApiName: "vendorId",
-  titlePropertyApiName: "vendorId",
+  description: "An external vendor that processes received waste shipments.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    vendorId: str(),
+    entityId: str(),
+    vendorCode: str(),
     vendorName: str(),
-    processingCapacityTonnes: dbl(),
-    certificationLevel: str(),
-    contractExpiry: ts(),
-    isActive: bool(),
-    shipmentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    processingCapacityTonsPerDay: dbl(),
+    isCertified: bool(),
+    certifiedAt: ts(),
+    currentLoadPercent: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -212,21 +239,52 @@ export const objWasteBacklogReport = defineObject({
   apiName: "WasteBacklogReport",
   displayName: "Waste Backlog Report",
   pluralDisplayName: "Waste Backlog Reports",
-  description: "An analysis report derived from the junkan system-dynamics actor, describing waste backlog conditions and vicious-cycle indicators.",
-  primaryKeyPropertyApiName: "reportId",
-  titlePropertyApiName: "reportId",
+  description: "A report documenting accumulated uncollected waste in a zone.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    reportId: str(),
-    zoneId: str(),
-    backlogTonnes: dbl(),
-    viciousCycleScore: dbl(),
+    entityId: str(),
+    reportCode: str(),
+    backlogVolumeKg: dbl(),
+    daysAccumulated: int(),
+    isFlagged: bool(),
+    flaggedAt: ts(),
     generatedAt: ts(),
-    isActionable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGovernanceApproval = defineObject({
+  apiName: "GovernanceApproval",
+  displayName: "Governance Approval",
+  pluralDisplayName: "Governance Approvals",
+  description: "A human-in-the-loop approval record for AI-drafted operational decisions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    approvalCode: str(),
+    decisionType: str(),
+    isApproved: bool(),
+    approvedBy: str(),
+    approvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -252,36 +310,13 @@ export const linkZoneContainsRoute = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "zoneId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRouteServesZone = defineLink({
-  apiName: "routeServesZone",
+export const linkRouteFeedsShipment = defineLink({
+  apiName: "routeFeedsShipment",
   one: {
     object: objCollectionRoute,
-    metadata: {
-      apiName: "zones",
-      displayName: "zones",
-      pluralDisplayName: "zones",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCollectionZone,
-    metadata: {
-      apiName: "route",
-      displayName: "route",
-      pluralDisplayName: "route",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "routeId",
-});
-
-export const linkShipmentToVendor = defineLink({
-  apiName: "shipmentToVendor",
-  one: {
-    object: objWasteShipment,
     metadata: {
       apiName: "shipments",
       displayName: "shipments",
@@ -290,7 +325,21 @@ export const linkShipmentToVendor = defineLink({
     },
   },
   toMany: {
-    object: objRecyclingVendor,
+    object: objWasteShipment,
+    metadata: {
+      apiName: "route",
+      displayName: "route",
+      pluralDisplayName: "route",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkShipmentDeliveredToVendor = defineLink({
+  apiName: "shipmentDeliveredToVendor",
+  one: {
+    object: objWasteShipment,
     metadata: {
       apiName: "vendor",
       displayName: "vendor",
@@ -298,45 +347,31 @@ export const linkShipmentToVendor = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "shipmentId",
+  toMany: {
+    object: objRecyclingVendor,
+    metadata: {
+      apiName: "shipments",
+      displayName: "shipments",
+      pluralDisplayName: "shipments",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkApprovalForShipment = defineLink({
-  apiName: "approvalForShipment",
+export const linkZoneHasBacklogReport = defineLink({
+  apiName: "zoneHasBacklogReport",
   one: {
-    object: objGovernanceApproval,
-    metadata: {
-      apiName: "approvals",
-      displayName: "approvals",
-      pluralDisplayName: "approvals",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objWasteShipment,
-    metadata: {
-      apiName: "shipment",
-      displayName: "shipment",
-      pluralDisplayName: "shipment",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "approvalId",
-});
-
-export const linkReportCoversZone = defineLink({
-  apiName: "reportCoversZone",
-  one: {
-    object: objWasteBacklogReport,
-    metadata: {
-      apiName: "reports",
-      displayName: "reports",
-      pluralDisplayName: "reports",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objCollectionZone,
+    metadata: {
+      apiName: "backlogReports",
+      displayName: "backlogReports",
+      pluralDisplayName: "backlogReports",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWasteBacklogReport,
     metadata: {
       apiName: "zone",
       displayName: "zone",
@@ -344,20 +379,108 @@ export const linkReportCoversZone = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "reportId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkApprovalGovernsAction = defineLink({
+  apiName: "approvalGovernsAction",
+  one: {
+    object: objGovernanceApproval,
+    metadata: {
+      apiName: "governedShipment",
+      displayName: "governedShipment",
+      pluralDisplayName: "governedShipment",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWasteShipment,
+    metadata: {
+      apiName: "approvals",
+      displayName: "approvals",
+      pluralDisplayName: "approvals",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "swachhWasteOpsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "swachhWasteOpsGovernedRecords",
+      displayName: "swachhWasteOpsGovernedRecords",
+      pluralDisplayName: "swachhWasteOpsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCollectionZone,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "swachhWasteOpsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "swachhWasteOpsDomainItems",
+      displayName: "swachhWasteOpsDomainItems",
+      pluralDisplayName: "swachhWasteOpsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCollectionZone,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionActivateCollectionZone = defineCreateObjectAction({
+  objectType: objCollectionZone,
+  apiName: "activate-collection-zone",
+  displayName: "Activate Collection Zone",
+  description: "Activate a collection zone for operational dispatch.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    zoneCode: reqStr(),
+    zoneName: reqStr(),
+    populationEstimate: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionAdjustRoutePriority = defineCreateObjectAction({
   objectType: objCollectionRoute,
   apiName: "adjust-route-priority",
   displayName: "Adjust Route Priority",
-  description: "Changes the priority level of a collection route based on backlog analysis or operational need. Requires governance approval if AI-drafted.",
+  description: "Re-prioritize a collection route based on backlog or operational needs.",
   status: "active",
   parameterConfiguration: {
-    routeId: reqStr(),
+    entityId: reqStr(),
+    routeCode: reqStr(),
     routeName: reqStr(),
     priorityLevel: reqInt(),
-    frequencyPerDay: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -370,51 +493,13 @@ export const actionDispatchWasteShipment = defineCreateObjectAction({
   objectType: objWasteShipment,
   apiName: "dispatch-waste-shipment",
   displayName: "Dispatch Waste Shipment",
-  description: "Creates or updates a waste shipment record for transport to a recycling vendor. AI-drafted shipments require human approval before dispatch.",
+  description: "Dispatch a waste shipment to a recycling vendor after governance approval.",
   status: "active",
   parameterConfiguration: {
-    shipmentId: reqStr(),
-    vendorName: reqStr(),
+    entityId: reqStr(),
+    shipmentCode: reqStr(),
     wasteCategory: reqStr(),
-    weightTonnes: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionApproveGovernanceDecision = defineCreateObjectAction({
-  objectType: objGovernanceApproval,
-  apiName: "approve-governance-decision",
-  displayName: "Approve Governance Decision",
-  description: "Records a human approval or rejection decision on an AI-drafted intervention.",
-  status: "active",
-  parameterConfiguration: {
-    approvalId: reqStr(),
-    approverRole: reqStr(),
-    decision: reqStr(),
-    rationale: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateCollectionZone = defineCreateObjectAction({
-  objectType: objCollectionZone,
-  apiName: "activate-collection-zone",
-  displayName: "Activate Collection Zone",
-  description: "Activates or deactivates a collection zone for waste collection operations.",
-  status: "active",
-  parameterConfiguration: {
-    zoneId: reqStr(),
-    zoneName: reqStr(),
-    municipalityCode: reqStr(),
-    populationEstimate: reqInt(),
+    weightKg: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -427,13 +512,32 @@ export const actionFlagBacklogReport = defineCreateObjectAction({
   objectType: objWasteBacklogReport,
   apiName: "flag-backlog-report",
   displayName: "Flag Backlog Report",
-  description: "Marks a waste backlog report as actionable to trigger intervention workflow.",
+  description: "Flag a waste backlog report for escalation and immediate intervention.",
   status: "active",
   parameterConfiguration: {
-    reportId: reqStr(),
-    zoneId: reqStr(),
-    backlogTonnes: reqDbl(),
-    viciousCycleScore: reqDbl(),
+    entityId: reqStr(),
+    reportCode: reqStr(),
+    backlogVolumeKg: reqDbl(),
+    daysAccumulated: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionApproveGovernanceDecision = defineCreateObjectAction({
+  objectType: objGovernanceApproval,
+  apiName: "approve-governance-decision",
+  displayName: "Approve Governance Decision",
+  description: "Record a human approval decision for an AI-drafted operational action.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    approvalCode: reqStr(),
+    decisionType: reqStr(),
+    isApproved: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

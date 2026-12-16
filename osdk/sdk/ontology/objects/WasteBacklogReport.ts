@@ -17,30 +17,40 @@ import type {
 
 export namespace WasteBacklogReport {
   export type PropertyKeys =
-    | 'backlogTonnes'
+    | 'backlogVolumeKg'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'daysAccumulated'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'flaggedAt'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'isActionable'
-    | 'reportId'
+    | 'isFlagged'
+    | 'ontologyVerificationState'
+    | 'reportCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'viciousCycleScore'
-    | 'zoneId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly reports: CollectionZone.ObjectSet;
+    readonly zone: $SingleLinkAccessor<CollectionZone>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BacklogTonnes'
+     *   display name: 'BacklogVolumeKg'
      */
-    readonly backlogTonnes: $PropType['double'] | undefined;
+    readonly backlogVolumeKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +60,33 @@ export namespace WasteBacklogReport {
     /**
      *   property status: active
      *
+     *   display name: 'DaysAccumulated'
+     */
+    readonly daysAccumulated: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FlaggedAt'
+     */
+    readonly flaggedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +102,27 @@ export namespace WasteBacklogReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsActionable'
+     *   display name: 'IsFlagged'
      */
-    readonly isActionable: $PropType['boolean'] | undefined;
+    readonly isFlagged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReportCode'
+     */
+    readonly reportCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,18 +135,6 @@ export namespace WasteBacklogReport {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViciousCycleScore'
-     */
-    readonly viciousCycleScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ZoneId'
-     */
-    readonly zoneId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +156,16 @@ export interface WasteBacklogReport extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WasteBacklogReport';
-  primaryKeyApiName: 'reportId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WasteBacklogReport.ObjectSet;
     props: WasteBacklogReport.Props;
     linksType: WasteBacklogReport.Links;
     strictProps: WasteBacklogReport.StrictProps;
-    requiredProps: 'reportId';
+    requiredProps: 'entityId';
     apiName: 'WasteBacklogReport';
-    description: 'An analysis report derived from the junkan system-dynamics actor, describing waste backlog conditions and vicious-cycle indicators.';
+    description: 'A report documenting accumulated uncollected waste in a zone.';
     displayName: 'Waste Backlog Report';
     icon: {
       type: 'blueprint';
@@ -146,24 +174,30 @@ export interface WasteBacklogReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reports: $ObjectMetadata.Link<CollectionZone, true>;
+      zone: $ObjectMetadata.Link<CollectionZone, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reportId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BacklogTonnes'
+       *   display name: 'BacklogVolumeKg'
        */
-      backlogTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      backlogVolumeKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +207,33 @@ export interface WasteBacklogReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DaysAccumulated'
+       */
+      daysAccumulated: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FlaggedAt'
+       */
+      flaggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +249,27 @@ export interface WasteBacklogReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActionable'
+       *   display name: 'IsFlagged'
        */
-      isActionable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'OntologyVerificationState'
        */
-      reportId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReportCode'
+       */
+      reportCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,22 +282,10 @@ export interface WasteBacklogReport extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViciousCycleScore'
-       */
-      viciousCycleScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ZoneId'
-       */
-      zoneId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WasteBacklogReport';
     status: 'ACTIVE';
-    titleProperty: 'reportId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const WasteBacklogReport = {
   type: 'object',
   apiName: 'WasteBacklogReport',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reportId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WasteBacklogReport',

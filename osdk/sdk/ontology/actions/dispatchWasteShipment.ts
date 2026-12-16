@@ -11,14 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchWasteShipment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aiDrafted: {
-      displayName: 'AiDrafted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    approvalId: {
-      displayName: 'ApprovalId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,8 +23,8 @@ export namespace dispatchWasteShipment {
       nullable: false;
       type: 'timestamp';
     };
-    dispatchDate: {
-      displayName: 'DispatchDate';
+    dispatchedAt: {
+      displayName: 'DispatchedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -40,6 +34,12 @@ export namespace dispatchWasteShipment {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,14 +53,26 @@ export namespace dispatchWasteShipment {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    isDispatched: {
+      displayName: 'IsDispatched';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    shipmentId: {
-      displayName: 'ShipmentId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    shipmentCode: {
+      displayName: 'ShipmentCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,20 +89,14 @@ export namespace dispatchWasteShipment {
       nullable: false;
       type: 'string';
     };
-    vendorName: {
-      displayName: 'VendorName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     wasteCategory: {
       displayName: 'WasteCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    weightTonnes: {
-      displayName: 'WeightTonnes';
+    weightKg: {
+      displayName: 'WeightKg';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -98,42 +104,44 @@ export namespace dispatchWasteShipment {
   };
 
   /**
-   * Creates or updates a waste shipment record for transport to a recycling vendor. AI-drafted shipments require human approval before dispatch.
+   * Dispatch a waste shipment to a recycling vendor after governance approval.
    */
   export interface Params {
-    readonly aiDrafted?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly approvalId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dispatchDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDispatched?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly shipmentId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly shipmentCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly vendorName: ActionParam.PrimitiveType<'string'>;
-
     readonly wasteCategory: ActionParam.PrimitiveType<'string'>;
 
-    readonly weightTonnes: ActionParam.PrimitiveType<'double'>;
+    readonly weightKg: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates a waste shipment record for transport to a recycling vendor. AI-drafted shipments require human approval before dispatch.
+     * Dispatch a waste shipment to a recycling vendor after governance approval.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchWasteShipment.Params,
@@ -148,31 +156,32 @@ export namespace dispatchWasteShipment {
 }
 
 /**
- * Creates or updates a waste shipment record for transport to a recycling vendor. AI-drafted shipments require human approval before dispatch.
+ * Dispatch a waste shipment to a recycling vendor after governance approval.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [aiDrafted]
- * @param {ActionParam.PrimitiveType<"string">} [approvalId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchDate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} shipmentId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDispatched]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} shipmentCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} vendorName
  * @param {ActionParam.PrimitiveType<"string">} wasteCategory
- * @param {ActionParam.PrimitiveType<"double">} weightTonnes
+ * @param {ActionParam.PrimitiveType<"double">} weightKg
  */
 export interface dispatchWasteShipment extends ActionDefinition<dispatchWasteShipment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchWasteShipment';
-    description: 'Creates or updates a waste shipment record for transport to a recycling vendor. AI-drafted shipments require human approval before dispatch.';
+    description: 'Dispatch a waste shipment to a recycling vendor after governance approval.';
     displayName: 'Dispatch Waste Shipment';
     modifiedEntities: {
       WasteShipment: {
